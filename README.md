@@ -10,4 +10,4 @@ I'm building this repository as a personal reference so I can easily recreate my
 
 ## Kubernetes
 
-- [Useful Kubernetes tools - Stern and kubens](kubernetes/01-kubernetes-tools.md)
+- [Useful Kubernetes tools - Stern, kubens and kube-ps1](kubernetes/01-kubernetes-tools.md)

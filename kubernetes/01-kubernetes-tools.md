@@ -72,3 +72,32 @@ kubens -
 I use `kns` as a shortcut for `kubens` and configure it to use the appropriate kubectl binary for my active cluster.
 
 See my [Bash configuration](../bash/01-bashrc.md) for details.
+
+
+---
+
+## kube-ps1
+
+Displays the active Kubernetes context and namespace in the terminal prompt. Especially useful when working with multiple clusters.
+
+GitHub: https://github.com/jonmosco/kube-ps1
+
+### Installation
+
+```bash
+git clone https://github.com/jonmosco/kube-ps1.git ~/.kube-ps1
+```
+
+Add the following to ~/.bashrc:
+
+```bash
+source ~/.kube-ps1/kube-ps1.sh
+PS1='$(kube_ps1) '"$PS1"
+```
+
+Reload:
+
+```bash
+source ~/.bashrc
+```
+
