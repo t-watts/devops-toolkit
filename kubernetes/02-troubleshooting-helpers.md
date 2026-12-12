@@ -41,6 +41,8 @@ kwarnings -A
 
 Events are sorted by lastTimestamp where populated.
 
+![K8s Events](images/kevents.png)
+
 ## kpn - Pods on a Node
 
 Lists all pods assigned to a specific node across all namespaces.
@@ -64,6 +66,8 @@ kx my-pod
 kx my-pod -n cattle-system
 kx my-pod -c my-container
 ```
+
+![Kubectl exec into pod](images/kx.png)
 
 ## kgrep - Resource Search
 
