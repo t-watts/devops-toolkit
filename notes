@@ -82,7 +82,6 @@ CONNECTIVITY TESTING (kcurler)
 kcurler                              Create a curl troubleshooting pod
 kcurler -n cattle-system             Create curler in a specific namespace
 kx curler                            Open a shell inside curler
-
 curl -I https://google.com           Test external connectivity
 curl -v http://my-service:8080       Test internal service connectivity
 
