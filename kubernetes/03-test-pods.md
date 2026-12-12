@@ -29,14 +29,9 @@ curl -v http://my-service:8080
 # Test a service in another namespace
 curl -v http://my-service.default.svc.cluster.local:8080
 ```
-
-### Cleanup
-
-```bash
-k delete pod curler
-```
-
 The container runs for 24 hours unless deleted earlier.
+
+![Curler Pod](images/kcurler.png)
 
 ---
 
@@ -70,4 +65,9 @@ k logs -f logger
 # Find the generated errors using klogcheck
 klogcheck 1m
 ```
+![Logging Pod](images/klogger.png)
 
+
+## Logger and klogcheck working together
+
+![Logging Pod and klogcheck](images/klogcheck&and%logger.png)
