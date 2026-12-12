@@ -12,3 +12,5 @@ I'm building this repository as a personal reference so I can easily recreate my
 
 - [Kubernetes tools](kubernetes/01-kubernetes-tools.md)
 - [Troubleshooting helpers](kubernetes/02-troubleshooting-helpers.md)
+- [Test pods](kubernetes/03-test-pods.md)
+- [Bash helper functions](kubernetes/helpers.sh)
