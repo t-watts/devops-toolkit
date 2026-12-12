@@ -70,4 +70,4 @@ klogcheck 1m
 
 ## Logger and klogcheck working together
 
-![Logging Pod and klogcheck](images/klogcheck%and%logger.png)
+![Logging Pod and klogcheck](images/klogcheck%20and%20logger.png)
