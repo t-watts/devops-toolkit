@@ -1,6 +1,6 @@
 # Final Form
 
-![Jumpbox terminal example](images/bash-steup.png)
+![Jumpbox terminal example](images/bash-setup.png)
 
 # Bash Configuration
 
