@@ -14,6 +14,7 @@ kimages -A
 kimages -n cattle-system
 kimages -A | head -10
 ```
+![Running container images](images/kimages.png)
 
 ## kresources - Resource Inventory
 
@@ -52,6 +53,8 @@ kpn rke2-wk-01 --no-headers | wc -l
 
 Useful when troubleshooting node issues or checking workloads before draining a node.
 
+![Pods running on a node](images/kpn.png)
+
 ## kx - Pod Shell
 
 Opens an interactive shell inside a container. Tries Bash first and falls back to sh.
@@ -73,9 +76,9 @@ kgrep pods tls-ca 2 5
 kgrep cm tls-ca 3 -A
 kgrep pods tls-ca 2 -n cattle-system
 ```
+![K8s grep](images/kgrep.png)
 
-Useful for tracking down references to certificates,
-ConfigMaps, volume mounts and other configurations.
+Useful for tracking down references to certificates, ConfigMaps, volume mounts and other configurations.
 
 ## klogcheck - Pod Log Scan
 
@@ -89,6 +92,6 @@ klogcheck 10m -n cattle-system
 ```
 
 Only displays pods with matching log entries and includes a summary of the scan.
-
+![K8s Log Check](images/klogcheck.png)
 Keyword matches are an indication of potential problems, not necessarily actual errors.
 
