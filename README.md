@@ -1,31 +1,9 @@
 # DevOps Toolkit
 
-A practical collection of reusable scripts, operational tooling, troubleshooting guides, and administration techniques for DevOps, Platform Engineering, and Site Reliability Engineering.
+A collection of useful commands, scripts, configurations, and tools I've picked up while working with Linux, Kubernetes, and AWS.
 
-## Overview
+I'm building this repository as a personal reference so I can easily recreate my setups and revisit things I've learned along the way. I'll continue adding to it as I work on different projects.
 
-This repository serves as a continuously evolving technical resource focused on simplifying infrastructure administration, improving operational efficiency, and developing reusable automation.
+## Bash
 
-Tools and techniques are developed and validated in hands-on lab environments, with an emphasis on practical application, repeatability, and maintainability.
-
-## Areas of Focus
-
-- **Kubernetes** — Administration, troubleshooting, context management, and cluster diagnostics.
-- **Bash** — Shell scripting, aliases, functions, and automation.
-- **Linux** — System administration, networking, and performance troubleshooting.
-- **Operational Tooling** — Tools that improve engineering workflows and productivity.
-- **AWS** — Cloud administration and infrastructure automation.
-- **Helm** — Application deployment and lifecycle management.
-
-## Documentation
-
-### Kubernetes
-
-Guides are organized in numerical order to provide a
-repeatable workflow for configuring a new Kubernetes
-administration environment.
-
-| # | Guide | Description |
-|---|---|---|
-| 01 | [Jumpbox Setup](kubernetes/01-jumpbox-setup.md) | Base Linux configuration, packages, networking, and security. |
-
+- [Jumpbox aliases and shell configuration](bash/01-bashrc.md)
