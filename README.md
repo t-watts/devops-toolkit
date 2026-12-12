@@ -10,4 +10,5 @@ I'm building this repository as a personal reference so I can easily recreate my
 
 ## Kubernetes
 
-- [Useful Kubernetes tools - Stern, kubens and kube-ps1](kubernetes/01-kubernetes-tools.md)
+- [Kubernetes tools](kubernetes/01-kubernetes-tools.md)
+- [Troubleshooting helpers](kubernetes/02-troubleshooting-helpers.md)

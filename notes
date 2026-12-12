@@ -1,0 +1,121 @@
+CLUSTER SWITCHING
+-----------------
+use-rancher                         Switch to RKE2 / Rancher
+use-eks                             Switch to EKS
+k config current-context            Verify active context
+k get nodes -o wide                 List cluster nodes
+
+k                                   kubectl for the active environment
+kr                                  kubectl, always targeting Rancher
+hr                                  Helm, always targeting Rancher
+sr                                  Stern, always targeting Rancher
+
+NAMESPACE SWITCHING (kubens / kns)
+----------------------------------
+kns                                 List namespaces
+kns cattle-system                   Switch to cattle-system
+kns kube-system                     Switch to kube-system
+kns default                         Switch to default
+kns -c                              Show current namespace
+kns -                               Return to previous namespace
+
+RUNNING CONTAINER IMAGES (kimages)
+----------------------------------
+kimages                              Running images in current namespace
+kimages -A                           Running images across all namespaces
+kimages -n cattle-system             Running images in Rancher namespace
+kimages -A | head -10                Top 10 running images by count
+
+RESOURCE INVENTORY (kresources)
+--------------------------------
+kresources                           List resources in current namespace
+kresources -A                        List resources across all namespaces
+kresources -n cattle-system          List resources in cattle-system
+kresources -o name                   Show resource names only
+kresources -o wide                   Show additional details
+kresources -l app=rancher            Filter by label
+
+EVENTS (kevents / kwarnings)
+----------------------------
+kevents                              Events in current namespace
+kevents -A                           Events across all namespaces
+kevents -n cattle-system             Events in cattle-system
+kevents -A | tail -20                Bottom 20 sorted event lines
+kwarnings                            Warning events in current namespace
+kwarnings -A                	     Warning events across all namespaces
+kevents -A -w                        Watch incoming events
+
+Sorted by lastTimestamp (oldest to newest where populated). Some events lack lastTimestamp; live watch is not globally sorted.
+
+PODS ON A NODE (kpn / kpods-on-node)
+------------------------------------
+k get nodes                          Find node names
+kpn rke2-wk-01                       List pods assigned to worker 1
+kpn rke2-wk-02                       List pods assigned to worker 2
+kpn rke2-cp-01                       List pods assigned to control plane
+kpn rke2-wk-01 -w                    Watch pods assigned to worker 1
+kpn rke2-wk-01 --no-headers | wc -l  Count pods assigned to worker 1
+
+Includes all namespaces and pod statuses, not just Running. Replace node names to match the cluster. kpn is the short alias for kpods-on-node (if added).
+
+POD SHELL (kx)
+--------------
+kx my-pod                            Open shell in a pod
+kx my-pod -n cattle-system           Specify namespace
+kx my-pod -c my-container            Specify container
+kx my-pod -n default -c nginx        Specify namespace and container
+
+Tries bash first, falls back to sh. Type exit to leave. Some minimal images have neither shell.
+
+MULTI-POD LOGS (Stern)
+---------------------
+sr rancher -n cattle-system           Tail matching Rancher pod logs
+sr -n kube-system .                   Tail all pod logs in kube-system
+sr -n cattle-system . --since 10m     Tail logs from last 10 minutes
+sr -n cattle-system . -t              Include timestamps
+sr -n cattle-system . --no-follow     Print logs without following
+
+sr always targets Rancher. Plain stern uses the active kubeconfig.
+
+CONNECTIVITY TESTING (kcurler)
+-----------------------------
+kcurler                              Create a curl troubleshooting pod
+kcurler -n cattle-system             Create curler in a specific namespace
+kx curler                            Open a shell inside curler
+
+curl -I https://google.com           Test external connectivity
+curl -v http://my-service:8080       Test internal service connectivity
+
+Pod runs for 24 hours. Delete when finished.
+
+LOG GENERATION (klogger)
+-------------------------
+klogger "Test message"               Generate logs every 30 seconds
+klogger "Test message" 5             Generate logs every 5 seconds
+klogger "ERROR: Conn failed" 5       Simulate application errors
+klogger "Test" 10 -n cattle-system   Create logger in specific namespace
+k logs -f logger                     Follow generated logs
+
+Supports plain text and JSON messages. Interval is in seconds. Specify the interval before passing namespace options. Pod runs indefinitely until deleted.
+
+RESOURCE SEARCH (kgrep)
+-----------------------
+kgrep pods tls-ca                    Search pods, 2 lines above/below
+kgrep pods tls-ca 5                  Show 5 lines above/below
+kgrep pods tls-ca 2 5                Show 2 above and 5 below
+kgrep pods tls-ca 0                  Show matching lines only
+kgrep pods tls-ca 3 -A               Search all namespaces
+kgrep cm tls-ca 5                    Search ConfigMaps
+kgrep pods tls 2 -n cattle-system    Search a specific namespace
+kgrep pods,cm,deployments tls-ca     Search multiple resource types
+
+Searches Kubernetes resource YAML using literal string matching. Matches are highlighted in color. Default context is 2 lines. 
+
+POD LOG SCAN (klogcheck)
+------------------------
+klogcheck                            Scan all pod logs from last 10m
+klogcheck 5m                         Scan logs from last 5 minutes
+klogcheck 1h                         Scan logs from last hour
+klogcheck 10m -n cattle-system       Scan Rancher namespace
+
+Searches all containers for potential errors and warnings. Only displays pods with matching log entries.
