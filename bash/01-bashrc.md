@@ -1,3 +1,7 @@
+# Final Form
+
+![Jumpbox terminal example](./bash-steup.png)
+
 # Bash Configuration
 
 These are the custom aliases, functions, and prompt settings I use on my Linux jumpbox to manage Kubernetes clusters and Terraform infrastructure.
