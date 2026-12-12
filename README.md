@@ -7,3 +7,7 @@ I'm building this repository as a personal reference so I can easily recreate my
 ## Bash
 
 - [Jumpbox aliases and shell configuration](bash/01-bashrc.md)
+
+## Kubernetes
+
+- [Useful Kubernetes tools - Stern and kubens](kubernetes/01-kubernetes-tools.md)
